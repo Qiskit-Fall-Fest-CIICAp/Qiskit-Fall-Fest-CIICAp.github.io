@@ -6,6 +6,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   initSponsorsCarousel();
   initTalksCarousel();
+  initChallenges();
 });
 
 
@@ -193,4 +194,85 @@ function initTalksCarousel() {
   carousel.addEventListener("focusout", start);
 
   start();
+}
+
+
+/* =========================================================
+   3. HACKATHON CHALLENGES
+   ========================================================= */
+
+function initChallenges() {
+  const grid = document.getElementById("challenges");
+  if (!grid) return;
+
+  const challenges = [
+    {
+      id: "01",
+      title: "Rover Energy Challenge",
+      subtitle: "Machine Learning and Quantum Route Optimization",
+      pattern: "circles",
+      file: "assets/challenges/Qiskit_Fall_Fest_2026_Challenge_1_Rover_Energy.pdf"
+    },
+    {
+      id: "02",
+      title: "QInterpreter for ECG Arrhythmia Classification",
+      subtitle: "Build a quantum learning model. Test its portability. Explain the evidence.",
+      pattern: "waves",
+      file: "assets/challenges/Qiskit_Fall_Fest_2026_Challenge_2_QInterpreter_ECG.pdf"
+    },
+    {
+      id: "03",
+      title: "Quantum-Classical\nSkin Lesion Classification",
+      subtitle: "ResNet-18 features, compact quantum learning, and controlled evaluation",
+      pattern: "geometric",
+      file: "assets/challenges/Qiskit_Fall_Fest_2026_Challenge_3_Skin_Lesion_Classification.pdf"
+    }
+  ];
+
+  grid.innerHTML = "";
+
+  challenges.forEach((challenge, i) => {
+
+    // Challenge link
+    const link = document.createElement("a");
+    link.className = "challenge";
+    link.href = challenge.file;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    link.setAttribute(
+      "aria-label",
+      `Challenge ${Number(challenge.id)}: ${challenge.title}`
+    );
+
+    // Book cover
+    const cover = document.createElement("div");
+    cover.className = `challenge-cover pattern-${challenge.pattern}`;
+    cover.style.setProperty("--h", 85 + (i * 23) % 70);
+
+    // Heading container
+    const heading = document.createElement("div");
+    heading.className = "challenge-heading";
+
+    // Challenge number
+    const number = document.createElement("span");
+    number.className = "challenge-number";
+    number.textContent = `Challenge ${Number(challenge.id)}`;
+
+    // Challenge name
+    const title = document.createElement("h3");
+    title.textContent = challenge.title;
+
+    // Challenge description
+    const description = document.createElement("p");
+    description.className = "challenge-description";
+    description.textContent = challenge.subtitle;
+
+    // Assemble card
+    heading.append(number, title);
+    cover.append(heading, description);
+    link.appendChild(cover);
+
+    grid.appendChild(link);
+  });
 }
