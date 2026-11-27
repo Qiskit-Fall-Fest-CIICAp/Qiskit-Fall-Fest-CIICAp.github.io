@@ -44,7 +44,7 @@ h1, h2, h3, h4 {
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-#sponsors, #registro, #talks, #schedule, #equipo { scroll-margin-top: 100px; }
+#sponsors, #registro, #talks, #schedule, #equipo, #hackaton{ scroll-margin-top: 100px; }
 
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -355,7 +355,7 @@ header {
 /* SCHEDULE */
 
 .schedule-section {
-  padding: 0px 0 90px;
+  padding: 0px 0 10px;
   background: #FFFFFF;
   text-align: center;
 }
@@ -376,6 +376,280 @@ header {
 }
 
 .schedule-pdf { display: block; width: 100%; height: 700px; }
+
+
+
+/* ========================================
+   HACKATHON – CHALLENGES
+======================================== */
+.hackathon-section .section-label {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+}
+
+.hackathon-section {
+  padding: 35px 0 130px;
+  background: #FFFFFF;
+}
+
+.challenges-instruction {
+  margin: 12px 0 0;
+  font-family: 'Work Sans', sans-serif;
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.challenges-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 55px 60px;
+}
+
+/* Challenge card */
+
+.challenge {
+  display: block;
+  width: 220px;
+  color: inherit;
+  text-decoration: none;
+  perspective: 1100px;
+  transition: transform .35s ease;
+}
+
+.challenge:hover {
+  transform: translateY(-5px);
+}
+
+/* Book cover */
+
+.challenge-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  aspect-ratio: 2 / 3;
+  padding: 25px 20px 22px 30px;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  border-radius: 3px 9px 9px 3px;
+
+  background:
+    linear-gradient(
+      145deg,
+      hsl(var(--h) 48% 43%),
+      hsl(var(--h) 48% 29%) 75%
+    );
+
+  box-shadow:
+    inset 6px 0 0 rgba(0, 0, 0, .23),
+    inset 8px 0 8px -5px rgba(255, 255, 255, .25),
+    4px 0 0 #F2F0E8,
+    6px 0 0 #D5D2C5,
+    0 15px 25px -12px rgba(30, 45, 25, .55);
+
+  transform-origin: left center;
+
+  transition:
+    transform .45s cubic-bezier(.2, .8, .2, 1),
+    box-shadow .4s ease;
+}
+
+/* Decorative circles */
+
+.challenge-cover::before {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  right: -95px;
+  top: -85px;
+
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 18px rgba(255, 255, 255, .035),
+    0 0 0 38px rgba(255, 255, 255, .025);
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Light reflection */
+
+.challenge-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(255, 255, 255, .20),
+      transparent 35%,
+      transparent 75%,
+      rgba(0, 0, 0, .08)
+    );
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Hover effect */
+
+.challenge:hover .challenge-cover,
+.challenge:focus-visible .challenge-cover {
+  transform: rotateY(-12deg) translateY(-4px);
+
+  box-shadow:
+    inset 6px 0 0 rgba(0, 0, 0, .23),
+    inset 8px 0 8px -5px rgba(255, 255, 255, .25),
+    4px 0 0 #F2F0E8,
+    6px 0 0 #D5D2C5,
+    12px 22px 32px -12px rgba(30, 45, 25, .6);
+}
+
+/* Challenge heading */
+
+.challenge-heading {
+  position: relative;
+  z-index: 1;
+}
+
+.challenge-number {
+  display: block;
+  margin-bottom: 12px;
+
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+
+  color: rgba(255, 255, 255, .75);
+}
+
+/* Challenge name */
+
+.challenge-cover h3 {
+  margin: 0;
+
+  font-size: 1.35rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.3px;
+
+  color: #FFFFFF;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, .12);
+  white-space: pre-line;
+}
+
+/* Challenge description */
+
+.challenge-description {
+  position: relative;
+  z-index: 1;
+
+  margin: 0;
+  padding-top: 15px;
+
+  border-top: 1px solid rgba(255, 255, 255, .25);
+
+  font-size: .84rem;
+  font-weight: 500;
+  line-height: 1.65;
+
+  color: rgba(255, 255, 255, .9);
+}
+
+/* Keyboard accessibility */
+
+.challenge:focus-visible {
+  outline: none;
+}
+
+.challenge:focus-visible .challenge-cover {
+  outline: 3px solid var(--accent);
+  outline-offset: 6px;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .challenge,
+  .challenge-cover {
+    transition: none;
+  }
+
+  .challenge:hover .challenge-cover,
+  .challenge:focus-visible .challenge-cover {
+    transform: none;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .hackathon-section {
+    padding: 25px 0 100px;
+  }
+
+  .challenges-grid {
+    gap: 35px;
+  }
+
+  .challenge {
+    width: min(220px, 70%);
+  }
+}
+
+/* Minimal geometric decorations */
+
+.challenge-cover::before {
+  content: "";
+  position: absolute;
+  width: 145px;
+  height: 145px;
+  top: -75px;
+  right: -65px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Individual patterns */
+
+.pattern-circles::before {
+  box-shadow:
+    0 0 0 17px rgba(255,255,255,.035),
+    0 0 0 35px rgba(255,255,255,.025);
+}
+
+.pattern-waves::before {
+  width: 100px;
+  height: 150px;
+  top: -35px;
+  right: -45px;
+  border-radius: 50%;
+  transform: rotate(35deg);
+  box-shadow: 15px 0 0 -1px transparent,
+              18px 0 0 -1px rgba(255,255,255,.10);
+}
+
+.pattern-geometric::before {
+  width: 65px;
+  height: 65px;
+  top: 25px;
+  right: 25px;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+
 
 
 /* AXOLOTL DIVIDER */
@@ -483,7 +757,7 @@ header {
 /* TABLET (max 860px) */
 
 @media (max-width: 860px) {
-  #sponsors, #registro, #talks, #schedule, #equipo { scroll-margin-top: 80px; }
+  #sponsors, #registro, #talks, #schedule, #equipo, #hackaton { scroll-margin-top: 80px; }
   .nav { padding: 16px 22px; }
   .brand { font-size: 1.35rem; }
   .event-main { grid-template-columns: 1fr; padding-top: 70px; }
@@ -502,7 +776,7 @@ header {
 /* MOBILE (max 600px) */
 
 @media (max-width: 600px) {
-  #sponsors, #registro, #talks, #schedule, #equipo { scroll-margin-top: 0; }
+  #sponsors, #registro, #talks, #schedule, #equipo, #hackaton{ scroll-margin-top: 0; }
   header { position: relative; }
   .nav { gap: 15px; padding: 18px 20px; }
   .event-logos { gap: 14px; min-width: auto; }
@@ -556,3 +830,4 @@ header {
   .sponsors-dot.active { width: 18px; }
   .axolotl-divider img { width: 85px; height: 85px; transform: translateY(-55px); }
 }
+
